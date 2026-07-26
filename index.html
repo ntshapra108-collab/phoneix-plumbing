@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Plumbing Service | Professional Plumbing & Pipe Fitting in Vadodara</title>
+    <meta name="description" content="Phoenix Plumbing Service - Trusted professional plumbing & pipe fitting services in Akota, Vadodara. 5.0 rated, 24/7 available. Call +91 75740 92900.">
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#0F2027',
+                            dark: '#1E293B',
+                            teal: '#0EA5E9',
+                            ice: '#F0F9FF',
+                            'teal-dark': '#0284C7',
+                            'navy-light': '#1a3340',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-image-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(15, 32, 39, 0.25);
+        }
+        .floating-badge {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 50px;
+            padding: 10px 22px;
+            box-shadow: 0 10px 30px rgba(15, 32, 39, 0.2);
+            z-index: 10;
+            white-space: nowrap;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #0F2027;
+        }
+        .floating-badge i {
+            color: #0EA5E9;
+            font-size: 1.1rem;
+        }
+        .service-card {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 16px;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 32, 39, 0.3);
+        }
+        .service-card .icon-circle {
+            transition: all 0.35s ease;
+        }
+        .service-card:hover .icon-circle {
+            background-color: #0EA5E9;
+            color: white;
+            transform: scale(1.08);
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(15, 32, 39, 0.18);
+        }
+        .cta-btn {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .cta-btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        .star-glow {
+            color: #F59E0B;
+            filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.5));
+        }
+        .process-step {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .process-step:hover {
+            transform: translateY(-4px);
+        }
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 28px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #0EA5E9 60%, transparent 100%);
+            z-index: 0;
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .process-step::after {
+                display: block;
+            }
+        }
+        .process-step:last-child::after {
+            display: none;
+        }
+        .portfolio-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(15, 32, 39, 0.3);
+        }
+        .portfolio-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 32, 39, 0.75) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+        .mobile-call-bar {
+            animation: slideUp 0.4s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 1023px) {
+            .mobile-menu-open {
+                max-height: 500px;
+                opacity: 1;
+            }
+        }
+        .nav-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-white">
+
+    <!-- ==================== TOP HEADER / NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 nav-blur border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-18">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center gap-2.5 flex-shrink-0">
+                    <div class="w-9 h-9 bg-brand-teal rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-fire text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-lg lg:text-xl text-brand-navy tracking-tight leading-tight">
+                        Phoenix <span class="text-brand-teal">Plumbing</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-600">
+                    <a href="#home" class="hover:text-brand-teal transition-colors">Home</a>
+                    <a href="#services" class="hover:text-brand-teal transition-colors">Services</a>
+                    <a href="#about" class="hover:text-brand-teal transition-colors">About Us</a>
+                    <a href="#reviews" class="hover:text-brand-teal transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-brand-teal transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Side: Phone + CTA -->
+                <div class="hidden lg:flex items-center gap-4 flex-shrink-0">
+                    <a href="tel:+917574092900" class="flex items-center gap-2 text-brand-navy font-semibold text-sm hover:text-brand-teal transition-colors">
+                        <i class="fa-solid fa-phone text-brand-teal"></i>
+                        +91 75740 92900
+                    </a>
+                    <a href="tel:+917574092900"
+                    class="cta-btn inline-flex items-center gap-2 bg-brand-teal text-white font-semibold px-5 py-2.5 rounded-full text-sm shadow-lg shadow-brand-teal/25 hover:bg-brand-teal-dark transition-all hover:shadow-xl hover:shadow-brand-teal/30">
+                    <i class="fa-solid fa-paper-plane"></i> Get Free Quote
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-navy text-2xl p-1.5 focus:outline-none" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-b border-gray-200 shadow-lg">
+        <nav class="flex flex-col px-4 py-4 gap-3 text-sm font-medium text-gray-700">
+            <a href="#home" class="hover:text-brand-teal py-2 transition-colors mobile-nav-link">Home</a>
+            <a href="#services" class="hover:text-brand-teal py-2 transition-colors mobile-nav-link">Services</a>
+            <a href="#about" class="hover:text-brand-teal py-2 transition-colors mobile-nav-link">About Us</a>
+            <a href="#reviews" class="hover:text-brand-teal py-2 transition-colors mobile-nav-link">Reviews</a>
+            <a href="#contact" class="hover:text-brand-teal py-2 transition-colors mobile-nav-link">Contact</a>
+            <a href="tel:+917574092900"
+            class="cta-btn inline-flex items-center justify-center gap-2 bg-brand-teal text-white font-semibold px-5 py-3 rounded-full text-sm shadow-lg mt-2 text-center">
+            <i class="fa-solid fa-paper-plane"></i> Get Free Quote
+        </a>
+    </nav>
+</div>
+</header>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="pt-24 lg:pt-28 pb-12 lg:pb-20 bg-gradient-to-br from-white via-white to-brand-ice">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <!-- Left Content -->
+            <div class="space-y-6">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 bg-brand-ice text-brand-teal font-semibold text-xs sm:text-sm px-4 py-2 rounded-full tracking-wide uppercase">
+                    <i class="fa-solid fa-circle-check text-xs"></i> Local. Reliable. Trusted.
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-extrabold text-brand-navy leading-tight tracking-tight">
+                    Plumbing Solutions <br class="hidden sm:block">that <span class="text-brand-teal">keep life flowing.</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-gray-600 text-base sm:text-lg max-w-lg leading-relaxed">
+                    Fast, professional plumbing & pipe fitting services in Vadodara. We arrive on time, fix it right, and charge fair prices — every single time.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:+917574092900"
+                    class="cta-btn inline-flex items-center gap-2 bg-brand-teal text-white font-semibold px-6 py-3.5 rounded-full text-base shadow-xl shadow-brand-teal/30 hover:bg-brand-teal-dark transition-all hover:shadow-2xl hover:shadow-brand-teal/35">
+                    <i class="fa-solid fa-phone"></i> Get a Free Quote
+                </a>
+                <a href="#services"
+                class="inline-flex items-center gap-2 border-2 border-brand-navy text-brand-navy font-semibold px-6 py-3.5 rounded-full text-base hover:bg-brand-navy hover:text-white transition-all">
+                <i class="fa-solid fa-wrench"></i> View Services
+            </a>
+        </div>
+
+        <!-- Stat Badges -->
+        <div class="flex flex-wrap gap-3 pt-2">
+            <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 shadow-sm">
+                <span class="text-yellow-500 text-sm">⭐⭐⭐⭐⭐</span>
+                <span class="text-sm font-semibold text-brand-navy">5.0 Rating</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 shadow-sm">
+                <i class="fa-solid fa-clock text-brand-teal text-sm"></i>
+                <span class="text-sm font-semibold text-brand-navy">24/7 Available</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-4 py-2 shadow-sm">
+                <i class="fa-solid fa-thumbs-up text-brand-teal text-sm"></i>
+                <span class="text-sm font-semibold text-brand-navy">Trusted Local Plumbers</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Hero Image -->
+    <div class="relative hero-image-container">
+        <img
+        src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=700&h=550&fit=crop&crop=center"
+        alt="Professional plumber at work - Phoenix Plumbing Service Vadodara"
+        class="w-full h-auto object-cover rounded-3xl aspect-[4/3] lg:aspect-auto"
+        loading="eager"
+        >
+        <!-- Floating Badge -->
+        <div class="floating-badge animate-float">
+            <i class="fa-solid fa-shield-halved"></i>
+            Licensed & Insured Professional
+        </div>
+    </div>
+</div>
+</div>
+<!-- Wave Divider -->
+<div class="mt-8 lg:mt-14">
+    <svg viewBox="0 0 1440 60" class="w-full h-auto" preserveAspectRatio="none">
+        <path fill="#0F2027" d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z"></path>
+    </svg>
+</div>
+</section>
+
+<!-- ==================== CORE SERVICES GRID ==================== -->
+<section id="services" class="bg-brand-navy py-16 lg:py-24 -mt-1">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center mb-12 lg:mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight">
+                Complete plumbing services <br class="hidden sm:block">for <span class="text-brand-teal">every need</span>
+            </h2>
+            <p class="text-gray-300 mt-4 max-w-2xl mx-auto text-base sm:text-lg">
+                From emergency leaks to full bathroom installations — we handle it all with expert precision.
+            </p>
+        </div>
+
+        <!-- 4 Card Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <!-- Card 1 -->
+            <div class="service-card bg-white p-6 sm:p-7 text-center shadow-lg">
+                <div class="icon-circle w-16 h-16 bg-brand-ice rounded-2xl flex items-center justify-center mx-auto mb-5 text-brand-teal text-2xl">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <h3 class="font-bold text-lg text-brand-navy mb-2">Emergency Plumbing</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Rapid response for burst pipes, major leaks, and urgent plumbing crises — available 24/7.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="service-card bg-white p-6 sm:p-7 text-center shadow-lg">
+                <div class="icon-circle w-16 h-16 bg-brand-ice rounded-2xl flex items-center justify-center mx-auto mb-5 text-brand-teal text-2xl">
+                    <i class="fa-solid fa-droplet-slash"></i>
+                </div>
+                <h3 class="font-bold text-lg text-brand-navy mb-2">Drain Cleaning & Unclogging</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Powerful drain clearing for sinks, showers, and sewer lines using advanced equipment.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="service-card bg-white p-6 sm:p-7 text-center shadow-lg">
+                <div class="icon-circle w-16 h-16 bg-brand-ice rounded-2xl flex items-center justify-center mx-auto mb-5 text-brand-teal text-2xl">
+                    <i class="fa-solid fa-fire-burner"></i>
+                </div>
+                <h3 class="font-bold text-lg text-brand-navy mb-2">Water Heater & Geyser Services</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Installation, repair, and maintenance of all major water heater and geyser brands.</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="service-card bg-white p-6 sm:p-7 text-center shadow-lg">
+                <div class="icon-circle w-16 h-16 bg-brand-ice rounded-2xl flex items-center justify-center mx-auto mb-5 text-brand-teal text-2xl">
+                    <i class="fa-solid fa-magnifying-glass-water"></i>
+                </div>
+                <h3 class="font-bold text-lg text-brand-navy mb-2">Leak Detection & Repair</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Pinpoint accurate leak detection and lasting repairs to protect your property.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== WHY CHOOSE US ==================== -->
+<section id="about" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <!-- Left Image -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=650&h=500&fit=crop&crop=center"
+                alt="Experienced plumber working - Phoenix Plumbing Vadodara"
+                class="w-full h-auto object-cover aspect-[5/4] rounded-2xl"
+                loading="lazy"
+                >
+                <!-- Small overlay badge -->
+                <div class="absolute bottom-4 left-4 bg-white/95 backdrop-blur rounded-xl px-4 py-2.5 shadow-lg flex items-center gap-2">
+                    <span class="text-yellow-500 text-sm">⭐</span>
+                    <span class="text-sm font-semibold text-brand-navy">11+ Google Reviews</span>
+                </div>
+            </div>
+
+            <!-- Right Content -->
+            <div class="space-y-6">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy leading-tight">
+                    Honest service. <br>Quality work. <br><span class="text-brand-teal">Fair prices.</span>
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                    We believe in transparent pricing, clean workmanship, and treating every customer's home like our own. Here's what sets us apart:
+                </p>
+                <ul class="space-y-3.5">
+                    <li class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-brand-teal/10 rounded-full flex items-center justify-center mt-0.5">
+                            <i class="fa-solid fa-check text-brand-teal text-xs"></i>
+                        </span>
+                        <span class="text-gray-700 font-medium">Upfront Reasonable Pricing — no hidden charges, ever.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-brand-teal/10 rounded-full flex items-center justify-center mt-0.5">
+                            <i class="fa-solid fa-check text-brand-teal text-xs"></i>
+                        </span>
+                        <span class="text-gray-700 font-medium">Clean & On-Time Service — we respect your schedule and space.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-brand-teal/10 rounded-full flex items-center justify-center mt-0.5">
+                            <i class="fa-solid fa-check text-brand-teal text-xs"></i>
+                        </span>
+                        <span class="text-gray-700 font-medium">Advanced Techniques — modern tools for efficient solutions.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="flex-shrink-0 w-6 h-6 bg-brand-teal/10 rounded-full flex items-center justify-center mt-0.5">
+                            <i class="fa-solid fa-check text-brand-teal text-xs"></i>
+                        </span>
+                        <span class="text-gray-700 font-medium">100% Workmanship Guarantee — your satisfaction is our priority.</span>
+                    </li>
+                </ul>
+                <a href="tel:+917574092900"
+                class="cta-btn inline-flex items-center gap-2 bg-brand-teal text-white font-semibold px-6 py-3.5 rounded-full text-base shadow-xl shadow-brand-teal/30 hover:bg-brand-teal-dark transition-all mt-4">
+                <i class="fa-solid fa-phone"></i> Call Now: +91 75740 92900
+            </a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ==================== SIMPLE PROCESS SECTION ==================== -->
+<section class="py-16 lg:py-22 bg-gray-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy mb-4">
+            4 Simple Steps, <span class="text-brand-teal">Zero Stress</span>
+        </h2>
+        <p class="text-gray-500 text-base sm:text-lg mb-12 lg:mb-16 max-w-xl mx-auto">
+            Getting your plumbing fixed has never been this easy.
+        </p>
+
+        <!-- Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
+            <!-- Step 1 -->
+            <div class="process-step text-center relative z-10">
+                <div class="w-16 h-16 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg shadow-brand-teal/30">
+                    1
+                </div>
+                <h4 class="font-bold text-lg text-brand-navy">Call Us</h4>
+                <p class="text-gray-500 text-sm mt-1">Reach out anytime — we're available 24/7 for emergencies.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="process-step text-center relative z-10">
+                <div class="w-16 h-16 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg shadow-brand-teal/30">
+                    2
+                </div>
+                <h4 class="font-bold text-lg text-brand-navy">Inspection</h4>
+                <p class="text-gray-500 text-sm mt-1">Thorough on-site assessment with honest diagnosis.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="process-step text-center relative z-10">
+                <div class="w-16 h-16 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg shadow-brand-teal/30">
+                    3
+                </div>
+                <h4 class="font-bold text-lg text-brand-navy">We Fix It</h4>
+                <p class="text-gray-500 text-sm mt-1">Expert repair using quality parts and advanced techniques.</p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="process-step text-center relative z-10">
+                <div class="w-16 h-16 bg-brand-teal rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg shadow-brand-teal/30">
+                    4
+                </div>
+                <h4 class="font-bold text-lg text-brand-navy">You Relax</h4>
+                <p class="text-gray-500 text-sm mt-1">Enjoy peace of mind with our 100% workmanship guarantee.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== BANNER & TESTIMONIALS ==================== -->
+<section id="reviews" class="bg-brand-ice py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Top Banner -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl mb-14 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-navy">
+                    Plumbing problems? <span class="text-brand-teal">We're here to help.</span>
+                </h3>
+                <p class="text-gray-500 mt-2 text-sm sm:text-base">Fast, reliable service across Vadodara — just one call away.</p>
+            </div>
+            <a href="tel:+917574092900"
+            class="cta-btn flex-shrink-0 inline-flex items-center gap-2 bg-brand-teal text-white font-bold px-7 py-4 rounded-full text-base shadow-xl shadow-brand-teal/30 hover:bg-brand-teal-dark transition-all whitespace-nowrap">
+            <i class="fa-solid fa-phone-volume"></i> Call +91 75740 92900
+        </a>
+    </div>
+
+    <!-- Reviews Header -->
+    <div class="text-center mb-10 lg:mb-14">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
+            Real reviews from <span class="text-brand-teal">real people</span>
+        </h2>
+        <div class="flex items-center justify-center gap-2 mt-3">
+            <span class="text-yellow-500 text-lg">⭐⭐⭐⭐⭐</span>
+            <span class="text-brand-navy font-semibold">5.0 Stars</span>
+            <span class="text-gray-400">•</span>
+            <span class="text-gray-500 text-sm">11 Google Reviews</span>
+        </div>
+    </div>
+
+    <!-- 3 Testimonial Cards -->
+    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Review 1: Asfak husen Mansuri -->
+        <div class="testimonial-card bg-white p-6 sm:p-7 shadow-lg">
+            <div class="flex items-center gap-1 mb-3 text-yellow-500 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 leading-relaxed italic mb-4">"Good work and best services And resnabal prices"</p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+                <div class="w-10 h-10 bg-brand-teal/15 rounded-full flex items-center justify-center text-brand-teal font-bold text-sm">
+                    AM
+                </div>
+                <div>
+                    <p class="font-semibold text-brand-navy text-sm">Asfak husen Mansuri</p>
+                    <p class="text-gray-400 text-xs">Google Review</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review 2: faruk saiyad -->
+        <div class="testimonial-card bg-white p-6 sm:p-7 shadow-lg">
+            <div class="flex items-center gap-1 mb-3 text-yellow-500 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 leading-relaxed italic mb-4">"Very good 👍👍 phoenix plumbing services"</p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+                <div class="w-10 h-10 bg-brand-teal/15 rounded-full flex items-center justify-center text-brand-teal font-bold text-sm">
+                    FS
+                </div>
+                <div>
+                    <p class="font-semibold text-brand-navy text-sm">faruk saiyad</p>
+                    <p class="text-gray-400 text-xs">Google Review</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review 3: Urban Ceramica -->
+        <div class="testimonial-card bg-white p-6 sm:p-7 shadow-lg">
+            <div class="flex items-center gap-1 mb-3 text-yellow-500 text-sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-700 leading-relaxed italic mb-4">"Plumbing working good advance in all type of work as expected"</p>
+            <div class="flex items-center gap-3 border-t border-gray-100 pt-4">
+                <div class="w-10 h-10 bg-brand-teal/15 rounded-full flex items-center justify-center text-brand-teal font-bold text-sm">
+                    UC
+                </div>
+                <div>
+                    <p class="font-semibold text-brand-navy text-sm">Urban Ceramica</p>
+                    <p class="text-gray-400 text-xs">Google Review</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ==================== LATEST WORK / PORTFOLIO ==================== -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 lg:mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-navy">
+                Our latest <span class="text-brand-teal">plumbing work</span>
+            </h2>
+            <p class="text-gray-500 mt-3 text-base sm:text-lg max-w-xl mx-auto">
+                Quality installations and repairs across Vadodara homes and businesses.
+            </p>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+            <!-- Item 1 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=500&h=380&fit=crop&crop=center"
+                alt="Modern bathroom plumbing installation"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Modern Bathroom Plumbing</span>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?w=500&h=380&fit=crop&crop=center"
+                alt="Professional pipe fitting work"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Precision Pipe Fitting</span>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=500&h=380&fit=crop&crop=center"
+                alt="Kitchen sink plumbing repair"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Kitchen Plumbing Repair</span>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=500&h=380&fit=crop&crop=center"
+                alt="Water heater installation"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Geyser & Water Heater Setup</span>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&h=380&fit=crop&crop=center"
+                alt="Drain cleaning service"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Drain Cleaning Service</span>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="portfolio-item shadow-md">
+                <img src="https://images.unsplash.com/photo-1574359411659-1556a81e1a3c?w=500&h=380&fit=crop&crop=center"
+                alt="Leak detection and repair"
+                class="w-full h-64 object-cover"
+                loading="lazy">
+                <div class="overlay">
+                    <span class="text-white font-semibold text-sm">Leak Detection & Repair</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== TRUST & TEAM SPOTLIGHT ==================== -->
+<section class="bg-brand-navy py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Quality Commitment Banner -->
+        <div class="bg-brand-navy-light border border-white/10 rounded-3xl p-8 sm:p-12 mb-10 shadow-2xl">
+            <div class="inline-flex items-center gap-2 bg-white/10 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full mb-5 tracking-wide">
+                <i class="fa-solid fa-award text-brand-teal"></i> QUALITY COMMITMENT
+            </div>
+            <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight max-w-2xl mx-auto">
+                Experienced. <span class="text-brand-teal">Trusted.</span> Local.
+            </h3>
+            <p class="text-gray-300 mt-4 max-w-xl mx-auto text-base leading-relaxed">
+                Our team of dedicated plumbing professionals lives and works right here in Vadodara. We take pride in serving our community with integrity and skill.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-6">
+                <div class="flex items-center gap-2 bg-white/5 rounded-full px-5 py-3">
+                    <i class="fa-solid fa-user-gear text-brand-teal"></i>
+                    <span class="text-white text-sm font-medium">Skilled Technicians</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 rounded-full px-5 py-3">
+                    <i class="fa-solid fa-map-pin text-brand-teal"></i>
+                    <span class="text-white text-sm font-medium">Serving Akota & Beyond</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/5 rounded-full px-5 py-3">
+                    <i class="fa-solid fa-helmet-safety text-brand-teal"></i>
+                    <span class="text-white text-sm font-medium">Safety First Approach</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="contact" class="bg-brand-navy border-t border-white/10 pt-16 pb-8 lg:pt-20 lg:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+            <!-- Brand Info -->
+            <div class="sm:col-span-2 lg:col-span-1">
+                <div class="flex items-center gap-2.5 mb-4">
+                    <div class="w-9 h-9 bg-brand-teal rounded-lg flex items-center justify-center">
+                        <i class="fa-solid fa-fire text-white text-lg"></i>
+                    </div>
+                    <span class="font-bold text-lg text-white tracking-tight">
+                        Phoenix <span class="text-brand-teal">Plumbing</span>
+                    </span>
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                    Professional plumbing & pipe fitting services in Vadodara. Trusted by families and businesses across Akota and surrounding areas.
+                </p>
+                <div class="flex items-center gap-2 text-gray-300 text-sm">
+                    <span class="text-yellow-500">⭐⭐⭐⭐⭐</span>
+                    <span>5.0 • 11 Reviews</span>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li><a href="#home" class="hover:text-brand-teal transition-colors">Home</a></li>
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Services</a></li>
+                    <li><a href="#about" class="hover:text-brand-teal transition-colors">About Us</a></li>
+                    <li><a href="#reviews" class="hover:text-brand-teal transition-colors">Reviews</a></li>
+                    <li><a href="#contact" class="hover:text-brand-teal transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Links -->
+            <div>
+                <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Our Services</h4>
+                <ul class="space-y-2.5 text-sm text-gray-400">
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Emergency Plumbing</a></li>
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Drain Cleaning</a></li>
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Water Heater Services</a></li>
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Leak Detection</a></li>
+                    <li><a href="#services" class="hover:text-brand-teal transition-colors">Pipe Fitting</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Contact Us</h4>
+                <ul class="space-y-3 text-sm text-gray-400">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-phone text-brand-teal mt-0.5 flex-shrink-0"></i>
+                        <a href="tel:+917574092900" class="hover:text-white transition-colors font-medium">+91 75740 92900</a>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-location-dot text-brand-teal mt-0.5 flex-shrink-0"></i>
+                        <span>Parshwanath Society, 2, near Kailash Park Society, Akota, Vadodara, Gujarat 390007, India</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-map-pin text-brand-teal mt-0.5 flex-shrink-0"></i>
+                        <span>Plus Code: 75VF+VC Vadodara, Gujarat, India</span>
+                    </li>
+                </ul>
+                <!-- Directions Button -->
+                <a href="https://www.google.com/maps/search/?api=1&query=75VF%2BVC+Vadodara+Gujarat+India"
+                target="_blank" rel="noopener"
+                class="inline-flex items-center gap-2 mt-5 bg-white/10 text-white font-medium px-5 py-2.5 rounded-full text-sm hover:bg-white/20 transition-all">
+                <i class="fa-solid fa-directions"></i> Get Directions
+            </a>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 lg:mt-16 pt-8 border-t border-white/10 text-center">
+        <p class="text-gray-500 text-xs sm:text-sm">
+            &copy; <span id="current-year"></span> Phoenix Plumbing Service. All rights reserved. | Serving Vadodara with pride.
+        </p>
+    </div>
+</div>
+</footer>
+
+<!-- ==================== MOBILE STICKY CALL BAR ==================== -->
+<div class="mobile-call-bar fixed bottom-0 left-0 right-0 z-50 lg:hidden bg-white border-t-2 border-brand-teal shadow-2xl px-4 py-3">
+    <a href="tel:+917574092900"
+    class="flex items-center justify-center gap-3 bg-brand-teal text-white font-bold px-5 py-3.5 rounded-full text-base shadow-xl shadow-brand-teal/40 hover:bg-brand-teal-dark transition-all w-full">
+    <i class="fa-solid fa-phone-volume text-lg"></i>
+    Call Now: +91 75740 92900
+</a>
+</div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (mobileMenu.classList.contains('hidden')) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        } else {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        }
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        });
+    });
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+            navbar.classList.add('shadow-lg');
+        } else {
+            navbar.classList.remove('shadow-lg');
+        }
+    });
+
+    // Set current year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Add padding to body for mobile sticky bar
+    function adjustBodyPadding() {
+        const stickyBar = document.querySelector('.mobile-call-bar');
+        if (stickyBar && window.innerWidth < 1024) {
+            document.body.style.paddingBottom = stickyBar.offsetHeight + 'px';
+        } else {
+            document.body.style.paddingBottom = '0px';
+        }
+    }
+    window.addEventListener('load', adjustBodyPadding);
+    window.addEventListener('resize', adjustBodyPadding);
+    adjustBodyPadding();
+</script>
+</body>
+</html>
